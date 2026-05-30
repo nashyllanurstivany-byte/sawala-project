@@ -1,0 +1,503 @@
+/* Pengaturan Dasar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #fcf8f2;
+    color: #333;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Header Restoran */
+.restaurant-header {
+    background-color: #8B0000; /* Warna merah marun khas restoran */
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.restaurant-header h1 {
+    font-size: 2.5rem;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+/* Kategori Menu */
+.menu-category {
+    margin-top: 40px;
+}
+
+.category-title {
+    font-size: 1.8rem;
+    color: #8B0000;
+    border-bottom: 2px solid #8B0000;
+    padding-bottom: 5px;
+    margin-bottom: 20px;
+}
+
+/* Grid Tampilan Menu */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+/* Kotak Item Menu */
+.menu-item {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+}
+
+.menu-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover; /* Memastikan gambar terpotong rapi tidak gepeng */
+}
+
+.menu-info {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-grow: 1;
+}
+
+.menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+}
+
+.menu-name {
+    font-size: 1.2rem;
+    color: #222;
+}
+
+.menu-price {
+    font-weight: bold;
+    color: #e67e22; /* Warna oranye untuk harga */
+    font-size: 1.2rem;
+}
+
+.menu-desc {
+    font-size: 0.9rem;
+    color: #666;
+    line-height: 1.4;
+}
+
+/* Label Potongan/Best Seller */
+.badge {
+    font-size: 0.7rem;
+    padding: 3px 8px;
+    border-radius: 5px;
+    margin-left: 5px;
+    vertical-align: middle;
+}
+
+.best-seller {
+    background-color: #27ae60;
+    color: white;
+}
+
+/* Footer */
+.restaurant-footer {
+    background-color: #222;
+    color: #aaa;
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 5px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.search-container {
+  text-align: center;
+  margin: 20px auto 30px auto;
+  width: 100%;
+  max-width: 500px; /* Membatasi lebar kotak agar tidak terlalu panjang */
+  padding: 0 20px;
+}
+
+#search-input {
+  width: 100%;
+  padding: 12px 20px;
+  font-size: 1rem;
+  border: 2px solid #ddd;
+  border-radius: 25px; /* Membuat sudut kotak melengkung lonjong seperti tombol */
+  outline: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* Efek warna border berubah saat kotak diklik (fokus) */
+#search-input:focus {
+  border-color: #800000; /* Menyesuaikan warna merah maroon tema Anda */
+  box-shadow: 0 4px 10px rgba(128, 0, 0, 0.1);
+}
+
+/* Kotak input dan tombol cari utama */
+.search-box {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+/* Area tombol filter cepat */
+.filter-buttons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap; /* Agar kalau di HP, tombolnya otomatis turun ke bawah */
+    justify-content: center;
+}
+
+/* Desain tombol filter */
+.filter-btn {
+    padding: 8px 16px;
+    font-size: 0.85rem;
+    background-color: #fff;
+    color: #333;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Efek saat tombol filter diarahkan/diklik */
+.filter-btn:hover {
+    background-color: #8B0000;
+    color: white;
+    border-color: #8B0000;
+}
+
+/* Tombol Pesan di Kartu */
+.btn-order {
+  width: 100%;
+  padding: 10px;
+  background-color: #800000; /* Merah Maroon tema Anda */
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: 0.3s;
+}
+.btn-order:hover {
+  background-color: #5a0000;
+}
+
+/* 1. Latar Belakang Overlay Melayang (Lebih Halus & Modern) */
+.modal-overlay {
+    display: none; 
+    position: fixed;
+    top: 0; left: 0; 
+    width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.4); /* Efek gelap transparan yang elegan */
+    backdrop-filter: blur(5px); /* Efek blur estetik kaca di latar belakang */
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* 2. Kotak Form Utama (Aesthetic Card) */
+.modal-content {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 16px; /* Sudut membulat modern */
+    width: 100%;
+    max-width: 420px;
+    position: relative;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15); /* Bayangan super halus */
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif; /* Opsional: ganti font jika ada */
+    animation: slideUp 0.3s ease-out; /* Efek animasi muncul */
+}
+
+/* Animasi Pop-up Muncul dari Bawah */
+@keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* 3. Tombol Tutup (Silang) */
+.close-btn {
+    position: absolute;
+    top: 20px; right: 20px;
+    font-size: 24px; 
+    cursor: pointer; 
+    color: #aaa;
+    transition: color 0.2s;
+}
+.close-btn:hover {
+    color: #e74c3c;
+}
+
+/* 4. Judul & Header */
+.modal-content h2 {
+    color: #2c3e50; 
+    margin: 0 0 5px 0; 
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+.modal-content hr {
+    border: 0; 
+    border-top: 2px solid #f1f3f5; 
+    margin-bottom: 20px;
+}
+
+/* 5. Grup Form Input */
+.form-group {
+    margin-bottom: 18px;
+    text-align: left;
+}
+.modal-content label {
+    display: block; 
+    font-weight: 600; 
+    font-size: 0.85rem; 
+    margin-bottom: 6px; 
+    color: #495057;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* 6. Kotak Input & Textarea Premium Style */
+.modal-content input, .modal-content textarea {
+    width: 100%; 
+    padding: 12px 14px; 
+    border: 1.5px solid #dee2e6; 
+    border-radius: 8px; 
+    font-size: 0.95rem;
+    color: #333;
+    background-color: #f8f9fa;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+}
+.modal-content input:focus, .modal-content textarea:focus {
+    outline: none;
+    border-color: #800000; /* Menggunakan warna maroon identitas 'Rasa Nusantara' */
+    background-color: #fff;
+    box-shadow: 0 0 0 4px rgba(128, 0, 0, 0.1); /* Efek glow lembut pas diklik */
+}
+
+/* Area Scrollbar Pilihan Menu Mulit-menu */
+.daftar-pilihan-katalog {
+    max-height: 160px;
+    overflow-y: auto;
+    border: 1.5px solid #dee2e6;
+    border-radius: 8px;
+    padding: 12px;
+    background: #fff;
+}
+.item-pilihan {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #f1f3f5;
+}
+.item-pilihan:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+/* 1. Latar Belakang Overlay Melayang (Lebih Halus & Modern) */
+.modal-overlay {
+    display: none; 
+    position: fixed;
+    top: 0; left: 0; 
+    width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.4); /* Efek gelap transparan yang elegan */
+    backdrop-filter: blur(5px); /* Efek blur estetik kaca di latar belakang */
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* 2. Kotak Form Utama (Aesthetic Card) */
+.modal-content {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 16px; /* Sudut membulat modern */
+    width: 100%;
+    max-width: 420px;
+    position: relative;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15); /* Bayangan super halus */
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif; /* Opsional: ganti font jika ada */
+    animation: slideUp 0.3s ease-out; /* Efek animasi muncul */
+}
+
+/* Animasi Pop-up Muncul dari Bawah */
+@keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* 3. Tombol Tutup (Silang) */
+.close-btn {
+    position: absolute;
+    top: 20px; right: 20px;
+    font-size: 24px; 
+    cursor: pointer; 
+    color: #aaa;
+    transition: color 0.2s;
+}
+.close-btn:hover {
+    color: #e74c3c;
+}
+
+/* 4. Judul & Header */
+.modal-content h2 {
+    color: #2c3e50; 
+    margin: 0 0 5px 0; 
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+.modal-content hr {
+    border: 0; 
+    border-top: 2px solid #f1f3f5; 
+    margin-bottom: 20px;
+}
+
+/* 5. Grup Form Input */
+.form-group {
+    margin-bottom: 18px;
+    text-align: left;
+}
+.modal-content label {
+    display: block; 
+    font-weight: 600; 
+    font-size: 0.85rem; 
+    margin-bottom: 6px; 
+    color: #495057;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* 6. Kotak Input & Textarea Premium Style */
+.modal-content input, .modal-content textarea {
+    width: 100%; 
+    padding: 12px 14px; 
+    border: 1.5px solid #dee2e6; 
+    border-radius: 8px; 
+    font-size: 0.95rem;
+    color: #333;
+    background-color: #f8f9fa;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+}
+.modal-content input:focus, .modal-content textarea:focus {
+    outline: none;
+    border-color: #800000; /* Menggunakan warna maroon identitas 'Rasa Nusantara' */
+    background-color: #fff;
+    box-shadow: 0 0 0 4px rgba(128, 0, 0, 0.1); /* Efek glow lembut pas diklik */
+}
+
+/* Area Scrollbar Pilihan Menu Mulit-menu */
+.daftar-pilihan-katalog {
+    max-height: 160px;
+    overflow-y: auto;
+    border: 1.5px solid #dee2e6;
+    border-radius: 8px;
+    padding: 12px;
+    background: #fff;
+}
+.item-pilihan {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #f1f3f5;
+}
+.item-pilihan:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+/* 7. Desain Tombol Kirim WhatsApp yang Kece */
+.btn-kirim-wa {
+    width: 100%; 
+    padding: 14px; 
+    background: linear-gradient(135deg, #25D366, #1ebd58); /* Gradasi warna hijau WA */
+    color: white; 
+    border: none; 
+    border-radius: 8px; 
+    font-weight: 600; 
+    font-size: 1rem; 
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+    transition: all 0.2s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+.btn-kirim-wa:hover {
+    transform: translateY(-2px); /* Efek tombol terangkat sedikit saat kursor lewat */
+    box-shadow: 0 6px 16px rgba(37, 211, 102, 0.4);
+}
+.btn-kirim-wa:active {
+    transform: translateY(0);
+}
+
+/* jika kamu memilih PILIHAN A (Tombol di Atas) */
+.btn-pesan-utama {
+    background-color: #25D366; /* Warna hijau WA yang fresh */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(37, 211, 102, 0.2);
+    transition: all 0.2s ease;
+}
+.btn-pesan-utama:hover {
+    transform: translateY(-2px);
+    background-color: #1ebd58;
+    box-shadow: 0 6px 14px rgba(37, 211, 102, 0.3);
+}
+
+/* jika kamu memilih PILIHAN B (Tombol Melayang di Bawah) */
+.btn-pesan-floating {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: linear-gradient(135deg, #800000, #a02020); /* Gradasi Maroon premium */
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 50px; /* Membuat bentuk kapsul yang estetik */
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(128, 0, 0, 0.3);
+    z-index: 999; /* Agar selalu berada di atas elemen lain */
+    transition: all 0.3s ease;
+}
+.btn-pesan-floating:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(128, 0, 0, 0.4);
+}

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Menu Restoran</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="restaurant-header">
+        <div class="header-logo">
+            <h1>🍴 Rasa Nusantara</h1>
+        </div>
+            
+        <div class="search-container">
+  <input type="text" id="search-input" placeholder="Cari menu favoritmu di sini...">
+</div>
+
+   <div class="category-container">
+    <button class="btn-pesan-utama" onclick="bukaFormPesan()">🛒 Pesan Sekarang</button>
+</div>
+    </header>
+
+    <main class="container">
+        
+        <div class="hero-section">
+            <h2 class="hero-title">Katalog Kuliner Premium</h2>
+            <p class="hero-desc">Hidangan segar, kaya rempah, dan dimasak langsung setelah Anda memesan.</p>
+        </div>
+
+        <section class="menu-category">
+            <h2 class="category-title">Makanan Utama</h2>
+            <div class="menu-grid">
+                
+                <div class="menu-item">
+                    <img src="ayammadu.jpg" alt="Ayam Bakar Madu" class="menu-img">
+                    <div class="menu-info">
+                        <div class="menu-header">
+                            <h3 class="menu-name">Ayam Bakar Madu<span class="badge best-seller">Best Seller</span></h3>
+                            <span class="menu-price">35k</span>
+                        </div>
+                        <p class="menu-desc">Ayam kampung muda dibakar dengan bumbu rempah tradisional dan olesan madu murni yang meresap.</p>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <img src="nasgor.jpg" alt="Nasi Goreng Spesial" class="menu-img">
+                    <div class="menu-info">
+                        <div class="menu-header">
+                            <h3 class="menu-name">Nasi Goreng Spesial</h3>
+                            <span class="menu-price">28k</span>
+                        </div>
+                        <p class="menu-desc">Nasi goreng dengan bumbu racikan rahasia, disajikan dengan telur mata sapi, bakso, dan kerupuk udang.</p>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <img src="sate.jpg" alt="Sate Rempah Madura" class="menu-img">
+                    <div class="menu-info">
+                        <div class="menu-header">
+                            <h3 class="menu-name">Sate Rempah Madura</h3>
+                            <span class="menu-price">42k</span>
+                        </div>
+                        <p class="menu-desc">Potongan daging ayam/sapi empuk yang dimarinasi bumbu ketumbar, dibakar meresap, dan disiram saus kacang kental yang gurih-manis.</p>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <img src="ayam.jpg" alt="Ayam Bakar Taliwang" class="menu-img">
+                    <div class="menu-info">
+                        <div class="menu-header">
+                            <h3 class="menu-name">Ayam Bakar Taliwang</h3>
+                            <span class="menu-price">45k</span>
+                        </div>
+                        <p class="menu-desc">Ayam muda khas Lombok yang dibakar dengan lumuran bumbu cabai pedas autentik, disajikan dengan aroma jeruk limau yang segar.</p>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <img src="rendang.jpg" alt="Rendang Daging Minang" class="menu-img">
+                    <div class="menu-info">
+                        <div class="menu-header">
+                            <h3 class="menu-name">Rendang Daging Minang</h3>
+                            <span class="menu-price">55k</span>
+                        </div>
+                        <p class="menu-desc">Daging sapi pilihan yang dimasak perlahan bersama santan dan belasan rempah asli Sumatra, menghasilkan tekstur yang sangat empuk.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="menu-category">
+            <h2 class="category-title">Minuman Segar</h2>
+            <div class="menu-grid">
+                
+                <div class="menu-item">
+                    <img src="jeruk.jpg" alt="Es Jeruk Peras" class="menu-img">
+                    <div class="menu-info">
+                        <div class="menu-header">
+                            <h3 class="menu-name">Es Jeruk Peras</h3>
+                            <span class="menu-price">12k</span>
+                        </div>
+                        <p class="menu-desc">Dibuat dari jeruk peras segar pilihan tanpa pemanis buatan, menyegarkan tenggorokan.</p>
+                    </div>
+                </div>
+
+                 <div class="menu-item">
+                    <img src="eskuwut.jpg" alt="Es Kuwut Bali" class="menu-img">
+                    <div class="menu-info">
+                        <div class="menu-header">
+                            <h3 class="menu-name">Es Kuwut Bali<span class="badge best-seller">Best Seller</span></h3>
+                            <span class="menu-price">22k</span>
+                        </div>
+                        <p class="menu-desc">Perpaduan segar kelapa muda serut, potongan buah melon, biji selasih, dan sirup melon dengan perasan jeruk nipis yang asam-segar.</p>
+                    </div>
+                </div>
+
+                 <div class="menu-item">
+                    <img src="teh.jpg" alt="Teh Tarik Klasik" class="menu-img">
+                    <div class="menu-info">
+                        <div class="menu-header">
+                            <h3 class="menu-name">Teh Tarik Klasik</h3>
+                            <span class="menu-price">15k</span>
+                        </div>
+                        <p class="menu-desc">Seduhan teh hitam pekat yang dipadu dengan susu kental manis melalui proses kocok tradisional hingga berbusa lembut.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+ <div id="modalPemesanan" class="modal-overlay">
+    <div class="modal-content">
+        <span class="close-btn" onclick="tutupFormPesan()">&times;</span>
+        <h2>Form Pemesanan</h2>
+        <hr>
+        
+        <div class="form-group">
+            <label for="namaPembeli">Nama Anda:</label>
+            <input type="text" id="namaPembeli" placeholder="Masukkan nama Anda...">
+        </div>
+
+        <div class="form-group">
+            <label>Pilih Menu & Jumlah Porsi:</label>
+            <div class="daftar-pilihan-katalog">
+                
+                <div class="item-pilihan">
+                    <input type="checkbox" class="menu-check" value="Ayam Bakar Madu" id="chkAyam">
+                    <label for="chkAyam" class="label-inline">Ayam Bakar Madu</label>
+                    <input type="number" class="menu-qty" value="1" min="1" id="qtyAyam">
+                </div>
+
+                <div class="item-pilihan">
+                    <input type="checkbox" class="menu-check" value="Nasi Goreng Spesial" id="chkNasi">
+                    <label for="chkNasi" class="label-inline">Nasi Goreng Spesial</label>
+                    <input type="number" class="menu-qty" value="1" min="1" id="qtyNasi">
+                </div>
+
+                <div class="item-pilihan">
+                    <input type="checkbox" class="menu-check" value="Sate Rempah Madura" id="chkSate">
+                    <label for="chkSate" class="label-inline">Sate Rempah Madura</label>
+                    <input type="number" class="menu-qty" value="1" min="1" id="qtySate">
+                </div>
+
+                <div class="item-pilihan">
+                    <input type="checkbox" class="menu-check" value="Ayam Bakar Taliwang" id="chkTeh">
+                    <label for="chkTeh" class="label-inline">Ayam Bakar Taliwang</label>
+                    <input type="number" class="menu-qty" value="1" min="1" id="qtyTeh">
+                </div>
+
+                <div class="item-pilihan">
+                    <input type="checkbox" class="menu-check" value="Rendang Daging Minang" id="chkTeh">
+                    <label for="chkTeh" class="label-inline">Rendang Daging Minang</label>
+                    <input type="number" class="menu-qty" value="1" min="1" id="qtyTeh">
+                </div>
+
+                <div class="item-pilihan">
+                    <input type="checkbox" class="menu-check" value="Es Jeruk Peras" id="chkTeh">
+                    <label for="chkTeh" class="label-inline">Es Jeruk Peras</label>
+                    <input type="number" class="menu-qty" value="1" min="1" id="qtyTeh">
+                </div>
+
+                <div class="item-pilihan">
+                    <input type="checkbox" class="menu-check" value="Es Kuwut Bali" id="chkTeh">
+                    <label for="chkTeh" class="label-inline">Es Kuwut Bali</label>
+                    <input type="number" class="menu-qty" value="1" min="1" id="qtyTeh">
+                </div>
+
+                <div class="item-pilihan">
+                    <input type="checkbox" class="menu-check" value="Teh Tarik Klasik" id="chkTeh">
+                    <label for="chkTeh" class="label-inline">Teh Tarik Klasik</label>
+                    <input type="number" class="menu-qty" value="1" min="1" id="qtyTeh">
+                </div>
+
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="catatanPesan">Catatan Tambahan (Opsional):</label>
+            <textarea id="catatanPesan" placeholder="Contoh: Es teh manisnya dikurangi es batunya..."></textarea>
+        </div>
+
+        <button class="btn-kirim-wa" onclick="kirimKeWhatsAppMulti()">💬 Kirim Semua via WhatsApp</button>
+    </div>
+</div>
+
+<script>
+    // ==========================================
+    // 1. FUNGSI UNTUK MEMBUKA & MENUTUP FORM
+    // ==========================================
+    function bukaFormPesan() {
+        // Reset nama dan catatan setiap form dibuka
+        document.getElementById('namaPembeli').value = "";
+        document.getElementById('catatanPesan').value = "";
+        
+        // Kosongkan semua centang menu sebelumnya
+        const checkboxes = document.querySelectorAll('.menu-check');
+        checkboxes.forEach(cb => cb.checked = false);
+        
+        // Kembalikan semua jumlah porsi ke angka 1
+        const qtys = document.querySelectorAll('.menu-qty');
+        qtys.forEach(qty => qty.value = "1");
+
+        // Tampilkan pop-up form ke layar
+        document.getElementById('modalPemesanan').style.display = 'flex';
+    }
+
+    function tutupFormPesan() {
+        document.getElementById('modalPemesanan').style.display = 'none';
+    }
+
+    // ==========================================
+    // 2. LOGIKA UTAMA PENGIRIMAN KE WHATSAPP
+    // ==========================================
+    function kirimKeWhatsAppMulti() {
+        const nomorWA = "6287892003801"; // 📝 Ganti dengan nomor WhatsApp kamu
+        const nama = document.getElementById('namaPembeli').value;
+        const catatan = document.getElementById('catatanPesan').value || "-";
+        
+        // Validasi jika nama belum diisi
+        if (nama.trim() === "") {
+            alert("Silakan isi Nama Anda terlebih dahulu!");
+            return;
+        }
+
+        // Ambil semua daftar item pilihan menu
+        const itemPilihan = document.querySelectorAll('.item-pilihan');
+        let teksDaftarMenu = "";
+        let adaMenuDipilih = false;
+
+        itemPilihan.forEach(item => {
+            const checkbox = item.querySelector('.menu-check');
+            const qtyInput = item.querySelector('.menu-qty');
+
+            // Jika item menu dicentang oleh pembeli
+            if (checkbox && checkbox.checked) {
+                adaMenuDipilih = true;
+                teksDaftarMenu += `• *${checkbox.value}* (${qtyInput.value} Porsi)%0A`;
+            }
+        });
+
+        // Validasi jika belum ada menu yang dicentang sama sekali
+        if (!adaMenuDipilih) {
+            alert("Silakan centang minimal satu menu yang ingin Anda pesan!");
+            return;
+        }
+
+        // Susun template teks pesan WhatsApp
+        const teksPesan = `Halo *Rasa Nusantara*, saya ingin memesan beberapa menu berikut:%0A%0A` +
+                          `*Nama Pemesan:* ${nama}%0A%0A` +
+                          `*Daftar Pesanan:*%0A` + 
+                          teksDaftarMenu + `%0A` +
+                          `*Catatan:* ${catatan}`;
+
+        // Buka link WhatsApp di tab baru
+        window.open(`https://wa.me/${nomorWA}?text=${teksPesan}`, '_blank');
+        
+        // Tutup form pop-up secara otomatis
+        tutupFormPesan();
+    }
+
+    // ==========================================
+    // 3. LOGIKA FILTER / PENCARIAN MENU KAMU
+    // ==========================================
+    const searchInput = document.getElementById('search-input');
+    if (searchInput) {
+        searchInput.addEventListener('input', function() {
+            const filterValue = searchInput.value.toLowerCase();
+            const menuItems = document.querySelectorAll('.menu-item');
+            
+            menuItems.forEach(item => {
+                const menuName = item.querySelector('.menu-name').textContent.toLowerCase();
+                if (menuName.includes(filterValue)) {
+                    item.style.display = "flex";
+                } else {
+                    item.style.display = "none";
+                }
+            });
+        });
+    }
+</script>
+</body>
+</html>
